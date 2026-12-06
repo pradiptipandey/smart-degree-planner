@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart Degree Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 Smart Degree Planner
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#planner">Planner</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HOME -->
+    <section
+        class="hero"
+        id="home"
+    >
+
+        <div class="hero-content">
+
+            <p class="small-title">
+                PLAN SMARTER. GRADUATE CONFIDENTLY.
+            </p>
+
+            <h1>
+                Build Your Path
+                <span>To Graduation.</span>
+            </h1>
+
+            <p class="hero-description">
+                Search your college, choose your major,
+                enter the courses you've completed,
+                and create a personalized degree plan.
+            </p>
+
+            <a
+                href="#planner"
+                class="start-button"
+            >
+                Start Planning →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PLANNER -->
+    <section
+        class="planner-section"
+        id="planner"
+    >
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                SMART DEGREE PLANNER
+            </p>
+
+            <h2>
+                Create Your Degree Plan
+            </h2>
+
+            <p>
+                Tell us about your degree and we'll
+                help you understand what comes next.
+            </p>
+
+        </div>
+
+
+        <div class="planner-card">
+
+            <!-- NAME -->
+            <div class="form-group">
+
+                <label for="studentName">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+
+            <!-- DEGREE LEVEL -->
+            <div class="form-group">
+
+                <label for="degreeLevel">
+                    Degree Level
+                </label>
+
+                <select id="degreeLevel">
+
+                    <option value="">
+                        Select degree level
+                    </option>
+
+                    <option value="bachelors">
+                        Bachelor's
+                    </option>
+
+                    <option value="masters">
+                        Master's
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COLLEGE -->
+            <div class="form-group">
+
+                <label for="collegeSearch">
+                    College / University
+                </label>
+
+                <input
+                    type="text"
+                    id="collegeSearch"
+                    placeholder="Search your college"
+                    autocomplete="off"
+                >
+
+                <div
+                    id="collegeResults"
+                    class="search-results"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- MAJOR -->
+            <div class="form-group">
+
+                <label for="majorSearch">
+                    Major / Program
+                </label>
+
+                <input
+                    type="text"
+                    id="majorSearch"
+                    placeholder="Search your major"
+                    autocomplete="off"
+                >
+
+                <div
+                    id="majorResults"
+                    class="search-results"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- CATALOG YEAR -->
+            <div class="form-group">
+
+                <label for="catalogYear">
+                    Catalog Year
+                </label>
+
+                <select id="catalogYear">
+
+                    <option value="">
+                        Select catalog year
+                    </option>
+
+                    <option value="2024-2025">
+                        2024-2025
+                    </option>
+
+                    <option value="2025-2026">
+                        2025-2026
+                    </option>
+
+                    <option value="2026-2027">
+                        2026-2027
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COMPLETED COURSES -->
+            <div class="form-group">
+
+                <label>
+                    Completed Courses
+                </label>
+
+                <div class="course-input-row">
+
+                    <input
+                        type="text"
+                        id="courseInput"
+                        placeholder="Example: CS 46A"
+                    >
+
+                    <button
+                        type="button"
+                        id="addCourseButton"
+                    >
+                        + Add
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="courseList"
+                    class="course-list"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- CREATE PLAN -->
+            <button
+                type="button"
+                id="createPlanButton"
+                class="create-plan-button"
+            >
+                Create My Degree Plan
+            </button>
+
+
+            <p
+                id="formMessage"
+                class="form-message"
+            >
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+    <section
+        class="results-section"
+        id="results"
+    >
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                YOUR PLAN
+            </p>
+
+            <h2>
+                Degree Progress
+            </h2>
+
+        </div>
+
+
+        <div
+            id="resultsDashboard"
+            class="results-dashboard"
+        >
+
+            <div class="result-card">
+
+                <h3>
+                    Major Progress
+                </h3>
+
+                <p
+                    id="majorProgress"
+                    class="big-number"
+                >
+                    0%
+                </p>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="majorProgressBar"
+                        class="progress-fill"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>
+                    General Education
+                </h3>
+
+                <p
+                    id="geProgress"
+                    class="big-number"
+                >
+                    0%
+                </p>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="geProgressBar"
+                        class="progress-fill"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card wide-card">
+
+                <h3>
+                    Recommended Next Semester
+                </h3>
+
+                <div id="recommendedCourses">
+
+                    <p class="empty-message">
+                        Create your degree plan to see
+                        recommended courses.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>
+                    Remaining Major Courses
+                </h3>
+
+                <div id="remainingMajorCourses">
+
+                    <p class="empty-message">
+                        No plan created yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>
+                    Remaining GE Requirements
+                </h3>
+
+                <div id="remainingGE">
+
+                    <p class="empty-message">
+                        No plan created yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section
+        class="about-section"
+        id="about"
+    >
+
+        <div class="about-content">
+
+            <p class="small-title">
+                ABOUT THE PROJECT
+            </p>
+
+            <h2>
+                Plan With Confidence
+            </h2>
+
+            <p>
+                Smart Degree Planner helps students
+                explore colleges and programs, track
+                completed coursework, understand degree
+                progress, and plan future semesters.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            Smart Degree Planner
+        </p>
+
+        <p>
+            Built to make degree planning simpler.
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
